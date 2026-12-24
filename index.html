@@ -210,6 +210,9 @@
         <li>✓ Dedicated /apis management page lists connected Live/Demo keys with masked identifier, status, environment and last-sync time; rename, sync and delete actions added.</li>
         <li>✓ Default Bybit labels are numbered automatically; custom labels are retained and recent executions display their originating API connection name.</li>
         <li>✓ Bybit inverse execution/order ingestion and linear/inverse funding settlement journal added; funding cash flow remains a separate ledger.</li>
+        <li>✓ Linear, inverse and spot executions plus historical order records now use resumable seven-day windows across Bybit's documented two-year history range.</li>
+        <li>✓ Funding settlement history is backfilled separately over the documented two-year transaction-log range.</li>
+        <li>✓ P&amp;L and ROI charts support day/week/month intervals; a separate all-market volume chart includes Spot, Linear and Inverse fills with a touch-friendly scrubber.</li>
         <li>✓ Closed-position history imports from Bybit /v5/position/closed-pnl using resumable seven-day windows and native order-ID deduplication.</li>
         <li>✓ Closed-trade analytics uses Bybit-reported Closed P&amp;L; margin-based ROI, win/loss rate, volume, daily reporting buckets, monthly/yearly rollups and an ROI calendar are implemented in the dashboard branch.</li>
         <li>✓ Current open positions are fetched from the authenticated Bybit account endpoint every five seconds; public Bybit ticker streams update mark prices and unrealized P&amp;L between account refreshes.</li>
