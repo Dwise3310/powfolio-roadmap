@@ -187,7 +187,7 @@
     <div class="kicker">Separate app · Exchange-synced records</div>
     <h1>Trading analytics</h1>
     <div class="hero-line"></div>
-    <p class="muted">A standalone analytics app first, built with Powfolio's visual language. It will later become an integrated module. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
+    <p class="muted">A standalone trading journal website, developed and tested independently. The current scope is the journal itself: account creation, exchange API connection, data synchronization, storage and analytics. Powfolio integration is explicitly deferred until the standalone product is stable. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
 
     <div class="stats">
       <div class="stat"><b>Bybit</b><span>First exchange connector</span></div>
@@ -196,61 +196,40 @@
       <div class="stat"><b>Pro</b><span>Historical exports</span></div>
     </div>
 
-    <div class="phase"><div class="kicker">Phase 1 · Foundation</div><h2>Separate app and shared data model</h2>
+    <div class="phase"><div class="kicker">Phase 1 · Build the standalone product</div><h2>Independent website, database and trading engine</h2>
       <ul>
-        <li>Create a separate repository, Supabase project and Vercel deployment.</li>
-        <li>Match Powfolio's design system and responsive layout.</li>
-        <li>Define normalized exchange-agnostic entities for accounts, instruments, orders, executions, positions, position events, funding, balance snapshots, aggregates, sync jobs and exports.</li>
-        <li>Store native exchange identifiers and raw payloads for traceability. Use PostgreSQL NUMERIC for financial values.</li>
-        <li>Keep all API credentials server-side; request read-only permissions only. Enforce account isolation with RLS.</li>
+        <li>Create a new GitHub repository, Supabase project and independent Vercel deployment. Do not modify Powfolio's production code or database.</li>
+        <li>Build the complete journal website independently, including its own user accounts, dashboard, settings and responsive interface.</li>
+        <li>Implement secure exchange API onboarding. Require read-only permissions; keep credentials encrypted and server-side.</li>
+        <li>Build the exchange-agnostic data model and connector architecture, starting with Bybit. Keep provider-specific payload handling inside exchange adapters.</li>
+        <li>Implement reliable synchronization, pagination, checkpoints, deduplication, retries, rate-limit handling and resumable jobs.</li>
+        <li>Build the normalized records layer for orders, executions, positions, position events, funding, balance snapshots and spot holdings. Retain native exchange IDs and raw payloads for traceability.</li>
+        <li>Build the journal dashboard and analytics: P&amp;L, ROI, win rate, trade history, positions, asset performance and date-range filters.</li>
+        <li>Design data ownership and visibility controls from the beginning, so talents can choose which journal information is private or eligible for public display later. No Powfolio connection in this phase.</li>
       </ul>
     </div>
 
-    <div class="phase"><div class="kicker">Phase 2 · Bybit integration</div><h2>Reliable import and reconciliation</h2>
+    <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
       <ul>
-        <li>Connect Bybit first: derivatives executions, closed P&amp;L, open positions, wallet balances and spot holdings.</li>
-        <li>Handle endpoint date-window limits and cursor pagination; checkpoint progress across historical windows.</li>
-        <li>Make imports idempotent with stable deduplication keys. Add retries, backoff, rate-limit awareness and resumable sync jobs.</li>
-        <li>Reconcile snapshots with imported events so missed or updated exchange records can be corrected.</li>
-        <li>Validate the actual historical coverage available from each endpoint; do not promise a fixed number of years until tested.</li>
+        <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
+        <li>Verify historical coverage endpoint by endpoint; do not promise a fixed number of years until tested.</li>
+        <li>Test realized and unrealized P&amp;L, fees, funding, ROI baselines, win rate and all supported date ranges.</li>
+        <li>Confirm full-history retention. Latest 500 is only the default activity display; older records remain accessible through pagination and filters.</li>
+        <li>Verify account isolation, RLS, credential encryption, server-side secret handling and read-only API permissions.</li>
+        <li>Test background exports, progress reporting, checkpoints, retries and secure expiring download links. Enforce Pro entitlements server-side.</li>
+        <li>Monitor application errors, performance, database usage, exchange rate limits, sync jobs and export processing. Keep operational monitoring admin-only.</li>
+        <li>Complete desktop/mobile usability testing and fix critical issues before treating the standalone journal as stable.</li>
       </ul>
     </div>
 
-    <div class="phase"><div class="kicker">Phase 3 · Analytics engine</div><h2>One normalized source for every chart</h2>
+    <div class="phase"><div class="kicker">Phase 3 · Future integration</div><h2>Connect to Powfolio only after the journal is stable</h2>
       <ul>
-        <li>Calculate realized and unrealized P&amp;L, fees, funding, ROI, trade count, wins/losses and win rate.</li>
-        <li>Support daily, weekly, monthly, annual and custom date ranges across the complete retained history.</li>
-        <li>Add asset/pair rankings, long/short volume, open and closed positions, and daily/monthly performance.</li>
-        <li>Define account equity, available capital, allocated margin and reserved order margin separately to avoid double-counting.</li>
-        <li>Use exchange-reported realized P&amp;L where available. Define the ROI capital baseline explicitly.</li>
-      </ul>
-    </div>
-
-    <div class="phase"><div class="kicker">Phase 4 · History and exports</div><h2>Complete history, efficient display</h2>
-      <ul>
-        <li>Retain all imported executions and required position history. Latest 500 is only the default activity display, not a storage cap.</li>
-        <li>Older records remain accessible through pagination and filters. Aggregates are rebuildable from source records.</li>
-        <li>Run large historical exports as background jobs with progress, checkpoints, retries and secure expiring download links.</li>
-        <li>Enforce Pro access server-side. Provide CSV for detailed records and PDF for formatted summaries; JSON can follow.</li>
-      </ul>
-    </div>
-
-    <div class="phase"><div class="kicker">Phase 5 · Operations</div><h2>Extend existing Powfolio ops analytics</h2>
-      <ul>
-        <li>Extend the existing admin-only Ops Analytics page; do not create a duplicate monitoring dashboard.</li>
-        <li>Track Vercel request volume, latency, failures and function duration; add application-level instrumentation.</li>
-        <li>Track Supabase storage, query volume, slow queries and connections.</li>
-        <li>Track exchange API usage/rate limits, sync job duration, queue depth, retries, failures and export processing.</li>
-        <li>Attribute third-party usage and costs wherever measurable. Keep ops data restricted to admins.</li>
-      </ul>
-    </div>
-
-    <div class="phase"><div class="kicker">Phase 6 · Scale and Powfolio integration</div><h2>More exchanges, then one product</h2>
-      <ul>
-        <li>Add Binance, OKX and Hyperliquid through separate exchange adapters.</li>
-        <li>Keep the dashboard and analytics engine exchange-agnostic; adapters alone translate provider-specific payloads.</li>
-        <li>Allow one manual analysis to link to multiple synced executions or positions without merging the two record types.</li>
-        <li>Integrate the mature analytics module into Powfolio after the standalone version is stable.</li>
+        <li>Keep this phase out of the current build scope. Do not implement Powfolio account linking, shared sessions or integration APIs as a prerequisite for the standalone launch.</li>
+        <li>Once the journal is proven, design a secure integration boundary between the two independent products.</li>
+        <li>Allow talents to connect their journal to Powfolio without requiring duplicate manual data entry or exposing exchange credentials to Powfolio.</li>
+        <li>Let talents explicitly choose which trading metrics or records can appear on their public Powfolio dashboard; private data remains private by default.</li>
+        <li>Keep the journal's database as the source of truth for exchange-synced trading records. Define any data sharing through a deliberate, versioned API.</li>
+        <li>Consider additional exchange connectors such as Binance, OKX and Hyperliquid independently of the Powfolio integration schedule.</li>
       </ul>
     </div>
 
