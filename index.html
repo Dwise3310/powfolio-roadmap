@@ -188,6 +188,19 @@
     <h1>Trading analytics</h1>
     <div class="hero-line"></div>
     <p class="muted">A standalone trading journal website, developed and tested independently. The current scope is the journal itself: account creation, exchange API connection, data synchronization, storage and analytics. Powfolio integration is explicitly deferred until the standalone product is stable. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
+    <div class="phase" style="border-color:#34363b">
+      <div class="kicker">Implementation tracker · 24 Dec 2026</div>
+      <h2>Phase 1 · Foundation and exchange-first entry</h2>
+      <p class="muted">Status: <span style="color:#a1a1aa">Completed in code · deployment verification pending</span></p>
+      <ul>
+        <li>✓ Standalone repository, Supabase project and Vercel project created.</li>
+        <li>✓ Initial database foundation, ownership policies and profile bootstrap migration applied.</li>
+        <li>✓ Landing page changed to an exchange-first entry point; login/signup CTAs removed from the public landing page.</li>
+        <li>✓ CEX/DEX selection page added; Bybit is the first connector, other providers remain visibly planned.</li>
+        <li>✓ Bybit preparation screen added. Credential collection remains disabled until secure server-side encryption and permission validation exist.</li>
+      </ul>
+      <p class="muted">Next implementation item: secure connection foundation — settle the account identity flow, build encrypted server-side credential storage, permission validation and a safe connection test. Do not start syncing until this is complete.</p>
+    </div>
 
     <div class="stats">
       <div class="stat"><b>Bybit</b><span>First exchange connector</span></div>
