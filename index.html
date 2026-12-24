@@ -37,6 +37,8 @@
   .hero-line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin:8px 0 16px; opacity:.6; }
   .article { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
   .article h3 { margin-top:0; }
+  #trading ul { padding-left:20px; } #trading li { margin:7px 0; color:var(--muted); }
+  @media (max-width:720px) { header { align-items:flex-start; flex-direction:column; } nav { width:100%; padding-bottom:2px; } }
   @media (max-width:720px) { .stats, .lane { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -54,6 +56,7 @@
     <button data-view="content">Content</button>
     <button data-view="launch">Launch plan</button>
     <button data-view="email">Email</button>
+    <button data-view="trading">Trading analytics</button>
   </nav>
 </header>
 <main>
@@ -178,6 +181,100 @@
     <div class="phase"><div class="kicker">2. X presence</div><h2>Blue check + 2–3 weeks of posts</h2><p class="muted">Premium on web (~$8/mo). Post 4–5 times a week from the founder account. Reply to 8–10 relevant posts a day. Mix builder signal, narrative, and community. Launch announcement comes after the private beta closes.</p></div>
     <div class="phase"><div class="kicker">3. Solo sequence</div><h2>Protect study time</h2><p class="muted">This week: domain, blue check, pin rules, write first posts. Days 1–10: private group, fix critical bugs in batches. Parallel: scheduled posts. Launch week: one clear post, ask the 25 to share profiles, then quiet for a day. After: weekly rhythm only.</p></div>
     <div class="phase"><div class="kicker">What we skip</div><h2>Deliberate</h2><p class="muted">No public bounty. No paid ads before 20 real profiles. No token talk. No directory until those profiles exist. No daily posting once school resumes.</p></div>
+  </section>
+
+  <section class="view" id="trading">
+    <div class="kicker">Separate app · Exchange-synced records</div>
+    <h1>Trading analytics</h1>
+    <div class="hero-line"></div>
+    <p class="muted">A standalone analytics app first, built with Powfolio's visual language. It will later become an integrated module. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
+
+    <div class="stats">
+      <div class="stat"><b>Bybit</b><span>First exchange connector</span></div>
+      <div class="stat"><b>Read-only</b><span>API permissions</span></div>
+      <div class="stat"><b>Full history</b><span>Retain imported records</span></div>
+      <div class="stat"><b>Pro</b><span>Historical exports</span></div>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 1 · Foundation</div><h2>Separate app and shared data model</h2>
+      <ul>
+        <li>Create a separate repository, Supabase project and Vercel deployment.</li>
+        <li>Match Powfolio's design system and responsive layout.</li>
+        <li>Define normalized exchange-agnostic entities for accounts, instruments, orders, executions, positions, position events, funding, balance snapshots, aggregates, sync jobs and exports.</li>
+        <li>Store native exchange identifiers and raw payloads for traceability. Use PostgreSQL NUMERIC for financial values.</li>
+        <li>Keep all API credentials server-side; request read-only permissions only. Enforce account isolation with RLS.</li>
+      </ul>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 2 · Bybit integration</div><h2>Reliable import and reconciliation</h2>
+      <ul>
+        <li>Connect Bybit first: derivatives executions, closed P&amp;L, open positions, wallet balances and spot holdings.</li>
+        <li>Handle endpoint date-window limits and cursor pagination; checkpoint progress across historical windows.</li>
+        <li>Make imports idempotent with stable deduplication keys. Add retries, backoff, rate-limit awareness and resumable sync jobs.</li>
+        <li>Reconcile snapshots with imported events so missed or updated exchange records can be corrected.</li>
+        <li>Validate the actual historical coverage available from each endpoint; do not promise a fixed number of years until tested.</li>
+      </ul>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 3 · Analytics engine</div><h2>One normalized source for every chart</h2>
+      <ul>
+        <li>Calculate realized and unrealized P&amp;L, fees, funding, ROI, trade count, wins/losses and win rate.</li>
+        <li>Support daily, weekly, monthly, annual and custom date ranges across the complete retained history.</li>
+        <li>Add asset/pair rankings, long/short volume, open and closed positions, and daily/monthly performance.</li>
+        <li>Define account equity, available capital, allocated margin and reserved order margin separately to avoid double-counting.</li>
+        <li>Use exchange-reported realized P&amp;L where available. Define the ROI capital baseline explicitly.</li>
+      </ul>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 4 · History and exports</div><h2>Complete history, efficient display</h2>
+      <ul>
+        <li>Retain all imported executions and required position history. Latest 500 is only the default activity display, not a storage cap.</li>
+        <li>Older records remain accessible through pagination and filters. Aggregates are rebuildable from source records.</li>
+        <li>Run large historical exports as background jobs with progress, checkpoints, retries and secure expiring download links.</li>
+        <li>Enforce Pro access server-side. Provide CSV for detailed records and PDF for formatted summaries; JSON can follow.</li>
+      </ul>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 5 · Operations</div><h2>Extend existing Powfolio ops analytics</h2>
+      <ul>
+        <li>Extend the existing admin-only Ops Analytics page; do not create a duplicate monitoring dashboard.</li>
+        <li>Track Vercel request volume, latency, failures and function duration; add application-level instrumentation.</li>
+        <li>Track Supabase storage, query volume, slow queries and connections.</li>
+        <li>Track exchange API usage/rate limits, sync job duration, queue depth, retries, failures and export processing.</li>
+        <li>Attribute third-party usage and costs wherever measurable. Keep ops data restricted to admins.</li>
+      </ul>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 6 · Scale and Powfolio integration</div><h2>More exchanges, then one product</h2>
+      <ul>
+        <li>Add Binance, OKX and Hyperliquid through separate exchange adapters.</li>
+        <li>Keep the dashboard and analytics engine exchange-agnostic; adapters alone translate provider-specific payloads.</li>
+        <li>Allow one manual analysis to link to multiple synced executions or positions without merging the two record types.</li>
+        <li>Integrate the mature analytics module into Powfolio after the standalone version is stable.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Non-negotiable data rules</h2>
+      <ul>
+        <li>No deposit, withdrawal or transfer history.</li>
+        <li>Spot holdings show asset, quantity, locked quantity when available, and current USD value only. No spot P&amp;L.</li>
+        <li>Store timestamps in UTC; default the reporting day boundary to 1:00 AM Nigeria time (UTC+1).</li>
+        <li>Never request trading or withdrawal API permissions. Never expose credentials in the browser.</li>
+        <li>Never cap retained execution history at 500 records. Aggregates supplement full source records; they do not replace them.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Definition of done</h2>
+      <ul>
+        <li>Imports can be restarted without duplicates or missing earlier pages.</li>
+        <li>Analytics remain correct for accounts with more than 500 fills in a month and for arbitrary historical date ranges.</li>
+        <li>Switching exchange providers does not require dashboard-specific logic changes.</li>
+        <li>Large exports run asynchronously and enforce entitlement checks server-side.</li>
+        <li>Mobile and desktop layouts are usable, and monitoring is visible only to admins.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="view" id="email">
