@@ -191,7 +191,7 @@
     <div class="phase" style="border-color:#34363b">
       <div class="kicker">Implementation tracker · 24 Dec 2026</div>
       <h2>Phase 1 · Foundation and exchange-first entry</h2>
-      <p class="muted">Status: <span style="color:#a1a1aa">Exchange connector foundation deployed; dashboard navigation and API management merged; complete analytics and real-account reconciliation remain open</span></p>
+      <p class="muted">Status: <span style="color:#a1a1aa">Core connector and ingestion deployed; closed-trade analytics/live-position work is in PR #11; production UI deployment is blocked by Vercel daily deployment quota; real-account reconciliation remains open</span></p>
       <ul>
         <li>✓ Standalone repository, Supabase project and Vercel project created.</li>
         <li>✓ Initial database foundation, ownership policies and profile bootstrap migration applied.</li>
@@ -204,7 +204,12 @@
         <li>✓ First normalized execution journal shipped with exact numeric price, quantity, fee and realized-P&amp;L fields, raw payload retention and exchange-ID deduplication.</li>
         <li>✓ Bybit API permissions verified using GET /v5/user/query-api; connection rejected unless readOnly=1 and Wallet permissions are absent.\n        <li>✓ Bybit execution sync now imports Linear and Spot fills with independent cursor checkpoints; no deposit, withdrawal, transfer history or wallet balances are imported.\n        <li>✓ Multiple Bybit connections can be managed independently; users can delete a connection, its Vault secret and its imported records.\n        <li>✓ App automatically starts the first sync after a successful connection and redirects to the analytics dashboard with the sync result.</li>\n        <li>✓ Global hamburger navigation added across the homepage, dashboard and exchange setup; signed-in homepage now links directly to /dashboard and /apis.</li>\n        <li>✓ Dedicated /apis management page lists every connected Live/Demo key with masked identifier, status, environment and last-sync time; rename, sync and delete actions added.</li>\n        <li>✓ Default Bybit labels are numbered automatically; custom labels are retained and recent executions display their originating API connection name.</li>
       </ul>
-      <p class="muted">Navigation/API management merged in PR #8 (commit 45af918); Supabase label/metadata migrations applied and manage-bybit/connect-bybit functions deployed. Frontend production rollout is pending Vercel READY verification. Phase 1 remains open: validate real Live and Demo sync; complete inverse/linear/spot data coverage, closed-position history, funding and position events; build the agreed calculations and date-range analytics. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+      <li>✓ Bybit inverse execution/order ingestion and linear/inverse funding settlement journal added; funding cash flow remains a separate ledger.</li>
+        <li>✓ Closed-position history imports from Bybit /v5/position/closed-pnl using resumable seven-day windows and native order-ID deduplication.</li>
+        <li>✓ Closed-trade analytics uses Bybit-reported Closed P&amp;L; margin-based ROI, win/loss rate, volume, daily reporting buckets, monthly/yearly rollups and an ROI calendar are implemented in the dashboard branch.</li>
+        <li>✓ Current open positions are fetched from the authenticated Bybit account endpoint every five seconds; public Bybit ticker streams update mark prices and unrealized P&amp;L between account refreshes.</li>
+      </ul>
+      <p class="muted">PR #10 merged (sync permissions and inverse/funding ingestion). PR #11 contains closed-position backfill, live position monitoring and the analytics UI. Supabase migrations are applied; sync-bybit v13 and live-positions v2 are active. PR #11 CI is being re-run after lint fixes. Vercel preview/production deployment is currently blocked by the account deployment quota; do not mark the UI live until a READY production deployment is verified. Phase 1/2 remain open for real Live/Demo account reconciliation, complete historical backfill verification, closed-position grouping/partial-close policy, and end-to-end metric validation. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
