@@ -216,10 +216,12 @@
         <li>✓ Closed-position history imports from Bybit /v5/position/closed-pnl using resumable seven-day windows and native order-ID deduplication.</li>
         <li>✓ Closed-trade analytics uses Bybit-reported Closed P&amp;L; margin-based ROI, win/loss rate, volume, daily reporting buckets, monthly/yearly rollups and an ROI calendar are implemented in the dashboard branch.</li>
         <li>✓ Current position structure refreshes from Bybit every 30 seconds. Mark prices and unrealized P&amp;L update in memory on every public ticker WebSocket tick; live ticks and live-position refreshes do not write to the database.</li>
+        <li>✓ Live position cards now consume Bybit ticker delta updates for both Last Price and Mark Price, display the two separately, retain Mark Price for unrealized P&amp;L, and flush visual updates every 250ms.</li>
+        <li>✓ Automatic Bybit reconciliation now runs every 30 seconds (previously every 5 minutes), with a 25-second stale-sync threshold. Each incremental pass refreshes recent executions, order history, live open orders, funding settlements and position snapshots.</li>
         <li>✓ Fixed the public ticker subscription key delimiter so open linear/inverse symbols are actually subscribed to. Demo accounts use Bybit mainnet public market data, as required by Bybit.</li>
         <li>✓ Demo sync history now respects Bybit Demo Trading retention: seven days. Live-account historical cursors retain the two-year backfill path.</li>
         <li>✓ Dashboard defaults to USDT. Users can select fiat currencies; Frankfurter reference rates are cached for 60 minutes and the selected rate source/date is displayed. No FX API key is required.</li>
-      </ul>      <p class="muted">PR #10 and PR #11 remain merged. Fixes are merged to main and the Vercel production deployment is READY at powfoliotradinganalytics.vercel.app (commit fac59cb). Supabase Edge Functions sync-bybit v25 and live-positions v5 are active. The last recorded Bybit Demo sync failed before the seven-day cursor correction and has no successful last_synced_at; a fresh authenticated sync and reconciliation are still required before Phase 2 can close. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+      </ul>      <p class="muted">PR #19 is merged. Vercel production deployment is READY at powfoliotradinganalytics.vercel.app (commit f419b1b). Supabase Edge Function sync-bybit v30 is active; the connected Bybit Demo account is active with history_backfill_complete=true and last successful sync at 20:47:05 UTC on 25 Dec 2026. The 30-second cron schedule is active. Phase 2 remains open for Live-account validation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
@@ -243,7 +245,7 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history cursor fix is deployed to Supabase and the live ticker subscription fix is deployed in the READY production build. Still open: authenticated Live/Demo sync reconciliation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — the connected Bybit Demo account now syncs successfully with its seven-day retention window, and automatic 30-second reconciliation is active. Still open: authenticated Live-account reconciliation validation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
         <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
