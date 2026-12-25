@@ -222,7 +222,7 @@
         <li>✓ Fixed the public ticker subscription key delimiter so open linear/inverse symbols are actually subscribed to. Demo accounts use Bybit mainnet public market data, as required by Bybit.</li>
         <li>✓ Demo sync history now respects Bybit Demo Trading retention: seven days. Live-account historical cursors retain the two-year backfill path.</li>
         <li>✓ Dashboard defaults to USDT. Users can select fiat currencies; Frankfurter reference rates are cached for 60 minutes and the selected rate source/date is displayed. No FX API key is required.</li>
-      </ul>      <p class="muted">PR #19 and PR #20 are merged. Vercel production deployment is READY at powfoliotradinganalytics.vercel.app (commit dfdd92c). Supabase Edge Function sync-bybit v30 is active; the connected Bybit Demo account is active with history_backfill_complete=true and last successful sync at 20:49:35 UTC on 25 Dec 2026. The 30-second reconciliation cron and 30-second dashboard refresh are active. Phase 2 remains open for Live-account validation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+      </ul>      <p class="muted">PR #19, #20 and #22 are merged. Production is READY at powfoliotradinganalytics.vercel.app (commit 6e77c62). Supabase Edge Functions sync-bybit v31 and live-positions v6 are active. The 30-second reconciliation and dashboard refresh remain active; ticker UI processing is 100ms. The unified Trade Ledger, per-trade public PnL visibility, compact mobile activity heatmap and admin-only /ops console are deployed. /ops now records Bybit API timings and usage, sync jobs, database/storage usage, slow-query samples, admin actions and sync/rate-limit alerts. Vercel runtime/billing and Supabase CPU/memory/I/O still need provider integrations. Phase 2 remains open for Live-account validation, full metric validation, background exports, provider monitoring integrations, security audit and desktop/mobile UI assessment. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
@@ -246,7 +246,7 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — the connected Bybit Demo account now syncs successfully with its seven-day retention window, and automatic 30-second reconciliation is active. Still open: authenticated Live-account reconciliation validation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — Demo reconciliation, 100ms ticker UI processing, unified Trade Ledger, per-trade PnL privacy controls, mobile heatmap and the first admin operations console are deployed. Bybit API telemetry, sync-job monitoring, Postgres/storage metrics, slow-query samples and automated sync/rate-limit alerts are active. Still open: authenticated Live-account reconciliation validation, full metric validation, background exports, Vercel/platform billing and CPU/memory/I/O integrations, security audit and full desktop/mobile UI assessment.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
         <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
@@ -255,7 +255,11 @@
         <li>Confirm full-history retention. Latest 500 is only the default activity display; older records remain accessible through pagination and filters.</li>
         <li>Verify account isolation, RLS, credential encryption, server-side secret handling and read-only API permissions.</li>
         <li>Test background exports, progress reporting, checkpoints, retries and secure expiring download links. Enforce Pro entitlements server-side.</li>
-        <li>Monitor application errors, performance, database usage, exchange rate limits, sync jobs and export processing. Keep operational monitoring admin-only.</li>
+        <li>✓ Built the admin-only /ops console with user search, suspend/restore, confirmed deletion, Bybit API request telemetry, per-user/per-exchange usage, sync-job monitoring, Postgres/storage metrics, slow-query samples, audit events and sync/rate-limit alerts.</li>
+        <li>✓ Added per-trade public PnL visibility controls (hidden by default) and consolidated closed trades, orders, executions and funding into one searchable Trade Ledger.</li>
+        <li>✓ Added a compact mobile activity heatmap while retaining the existing desktop calendar.</li>
+        <li>Integrate read-only Vercel runtime/bandwidth and billing data, plus Supabase CPU, memory and I/O metrics. These provider-level metrics are not yet connected to /ops.</li>
+        <li>Continue monitoring API performance, sync jobs and export processing through the admin-only operations console.</li>
         <li>Complete the security audit and desktop/mobile UI assessment; fix critical findings before treating the standalone journal as stable.</li>
       </ul>
     </div>
