@@ -243,7 +243,7 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history sync blocker and live ticker subscription bug are fixed in deployed Edge Functions and a READY preview build. Final account reconciliation, metric verification, security audit and UI assessment remain.</span></p>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history cursor fix is deployed to Supabase and the live ticker subscription fix passes a READY Vercel preview build. Still open: authenticated Live/Demo sync reconciliation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
         <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
