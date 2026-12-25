@@ -246,7 +246,7 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — Demo reconciliation, 100ms ticker UI processing, unified Trade Ledger, per-trade PnL privacy controls, mobile heatmap and the first admin operations console are deployed. Bybit API telemetry, sync-job monitoring, Postgres/storage metrics, slow-query samples and automated sync/rate-limit alerts are active. Still open: authenticated Live-account reconciliation validation, full metric validation, background exports, Vercel/platform billing and CPU/memory/I/O integrations, security audit and full desktop/mobile UI assessment.</span></p>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — Demo reconciliation, 100ms ticker UI processing, unified Trade Ledger, global profile-level PnL privacy, mobile heatmap and the admin operations console are deployed. Automated alert rules run every minute and have been transaction-tested for stale syncs, rate limits and API failure bursts, including deduplication and recovery resolution. Current sampled health: 58 successful incremental syncs, 0 failed, 1,256 Bybit API calls with 0 errors, 1 active DB connection / 60 maximum. Still open: authenticated Live-account validation, full metric validation, background exports, Vercel Firewall/inbound attack and failed-login integrations, Vercel runtime/billing, Supabase CPU/memory/I/O, and security hardening.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
         <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
@@ -255,10 +255,10 @@
         <li>Confirm full-history retention. Latest 500 is only the default activity display; older records remain accessible through pagination and filters.</li>
         <li>Verify account isolation, RLS, credential encryption, server-side secret handling and read-only API permissions.</li>
         <li>Test background exports, progress reporting, checkpoints, retries and secure expiring download links. Enforce Pro entitlements server-side.</li>
-        <li>✓ Built the admin-only /ops console with user search, suspend/restore, confirmed deletion, Bybit API request telemetry, per-user/per-exchange usage, sync-job monitoring, Postgres/storage metrics, slow-query samples, audit events and sync/rate-limit alerts.</li>
-        <li>✓ Added per-trade public PnL visibility controls (hidden by default) and consolidated closed trades, orders, executions and funding into one searchable Trade Ledger.</li>
+        <li>✓ Built the admin-only /ops console with user search, suspend/restore, confirmed deletion, Bybit API request telemetry, per-user/per-exchange usage, sync-job monitoring, Postgres/storage metrics, slow-query samples, audit events and automated sync, API-failure, rate-limit, latency and database-pressure alerts with deduplication and automatic resolution.</li>
+        <li>✓ Replaced per-trade PnL controls with one profile-level hide/show switch covering active and closed records; default is hidden. Consolidated closed trades, orders, executions and funding into one searchable Trade Ledger.</li>
         <li>✓ Added a compact mobile activity heatmap while retaining the existing desktop calendar.</li>
-        <li>Integrate read-only Vercel runtime/bandwidth and billing data, plus Supabase CPU, memory and I/O metrics. These provider-level metrics are not yet connected to /ops.</li>
+        <li>Integrate Vercel Firewall attack signals, inbound request/bot anomalies, failed-login telemetry, Vercel runtime/deployment/bandwidth and billing data, plus Supabase CPU, memory and I/O metrics. These provider-level signals are not yet connected to /ops.</li>
         <li>Continue monitoring API performance, sync jobs and export processing through the admin-only operations console.</li>
         <li>Complete the security audit and desktop/mobile UI assessment; fix critical findings before treating the standalone journal as stable.</li>
       </ul>
