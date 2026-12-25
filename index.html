@@ -219,7 +219,7 @@
         <li>✓ Fixed the public ticker subscription key delimiter so open linear/inverse symbols are actually subscribed to. Demo accounts use Bybit mainnet public market data, as required by Bybit.</li>
         <li>✓ Demo sync history now respects Bybit Demo Trading retention: seven days. Live-account historical cursors retain the two-year backfill path.</li>
         <li>✓ Dashboard defaults to USDT. Users can select fiat currencies; Frankfurter reference rates are cached for 60 minutes and the selected rate source/date is displayed. No FX API key is required.</li>
-      </ul>      <p class="muted">PR #10 and PR #11 remain merged. Current fixes are in the trading-analytics change branch with a READY Vercel preview build. Supabase Edge Functions sync-bybit v25 and live-positions v5 are active. A production UI deployment is not yet verified for this change set. The last recorded Bybit Demo sync failed before the seven-day cursor correction and has no successful last_synced_at; a fresh authenticated sync and reconciliation are still required before Phase 2 can close. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+      </ul>      <p class="muted">PR #10 and PR #11 remain merged. Fixes are merged to main and the Vercel production deployment is READY at powfoliotradinganalytics.vercel.app (commit fac59cb). Supabase Edge Functions sync-bybit v25 and live-positions v5 are active. The last recorded Bybit Demo sync failed before the seven-day cursor correction and has no successful last_synced_at; a fresh authenticated sync and reconciliation are still required before Phase 2 can close. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
@@ -243,7 +243,7 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history cursor fix is deployed to Supabase and the live ticker subscription fix passes a READY Vercel preview build. Still open: authenticated Live/Demo sync reconciliation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history cursor fix is deployed to Supabase and the live ticker subscription fix is deployed in the READY production build. Still open: authenticated Live/Demo sync reconciliation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
         <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
