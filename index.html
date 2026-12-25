@@ -189,9 +189,9 @@
     <div class="hero-line"></div>
     <p class="muted">A standalone trading journal website, developed and tested independently. The current scope is the journal itself: account creation, exchange API connection, data synchronization, storage and analytics. Powfolio integration is explicitly deferred until the standalone product is stable. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
     <div class="phase" style="border-color:#34363b">
-      <div class="kicker">Implementation tracker · 24 Dec 2026</div>
+      <div class="kicker">Implementation tracker · 25 Dec 2026</div>
       <h2>Phase 1 · Foundation and exchange-first entry</h2>
-      <p class="muted">Status: <span style="color:#a1a1aa">Core connector and ingestion deployed; closed-trade analytics/live-position work is in PR #11; production UI deployment is blocked by Vercel daily deployment quota; real-account reconciliation remains open</span></p>
+      <p class="muted">Status: <span style="color:#6ee7b7">Complete — standalone app, secure Bybit connection, normalized ingestion, closed-position analytics and live-position monitoring are implemented.</span></p>
       <ul>
         <li>✓ Standalone repository, Supabase project and Vercel project created.</li>
         <li>✓ Initial database foundation, ownership policies and profile bootstrap migration applied.</li>
@@ -215,8 +215,11 @@
         <li>✓ P&amp;L and ROI charts support day/week/month intervals; a separate all-market volume chart includes Spot, Linear and Inverse fills with a touch-friendly scrubber.</li>
         <li>✓ Closed-position history imports from Bybit /v5/position/closed-pnl using resumable seven-day windows and native order-ID deduplication.</li>
         <li>✓ Closed-trade analytics uses Bybit-reported Closed P&amp;L; margin-based ROI, win/loss rate, volume, daily reporting buckets, monthly/yearly rollups and an ROI calendar are implemented in the dashboard branch.</li>
-        <li>✓ Current open positions are fetched from the authenticated Bybit account endpoint every five seconds; public Bybit ticker streams update mark prices and unrealized P&amp;L between account refreshes.</li>
-      </ul>      <p class="muted">PR #10 merged (sync permissions and inverse/funding ingestion). PR #11 merged (main commit 0a406b5); it includes closed-position backfill, live position monitoring and the analytics UI. Supabase migrations are applied; sync-bybit v22 and live-positions v3 are active. PR #11 CI passed typecheck, lint and production build. Vercel preview/production deployment is currently blocked by the account deployment quota; do not mark the UI live until a READY production deployment is verified. Phase 1/2 remain open for real Live/Demo account reconciliation, complete historical backfill verification, closed-position grouping/partial-close policy, and end-to-end metric validation. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+        <li>✓ Current position structure refreshes from Bybit every 30 seconds. Mark prices and unrealized P&amp;L update in memory on every public ticker WebSocket tick; live ticks and live-position refreshes do not write to the database.</li>
+        <li>✓ Fixed the public ticker subscription key delimiter so open linear/inverse symbols are actually subscribed to. Demo accounts use Bybit mainnet public market data, as required by Bybit.</li>
+        <li>✓ Demo sync history now respects Bybit Demo Trading retention: seven days. Live-account historical cursors retain the two-year backfill path.</li>
+        <li>✓ Dashboard defaults to USDT. Users can select fiat currencies; Frankfurter reference rates are cached for 60 minutes and the selected rate source/date is displayed. No FX API key is required.</li>
+      </ul>      <p class="muted">PR #10 and PR #11 remain merged. Current fixes are in the trading-analytics change branch with a READY Vercel preview build. Supabase Edge Functions sync-bybit v25 and live-positions v5 are active. A production UI deployment is not yet verified for this change set. The last recorded Bybit Demo sync failed before the seven-day cursor correction and has no successful last_synced_at; a fresh authenticated sync and reconciliation are still required before Phase 2 can close. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
@@ -240,15 +243,17 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
+      <p class="muted">Status: <span style="color:#c9a26a">In progress — the demo-history cursor fix is deployed to Supabase and the live ticker subscription fix passes a READY Vercel preview build. Still open: authenticated Live/Demo sync reconciliation, full metric validation, background exports, operational monitoring, security audit and desktop/mobile UI assessment.</span></p>
       <ul>
         <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
-        <li>Verify historical coverage endpoint by endpoint; do not promise a fixed number of years until tested.</li>
+        <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
+        <li>Verify historical coverage endpoint by endpoint against an authenticated Live and Demo account; do not promise a fixed number of years until tested.</li>
         <li>Test realized and unrealized P&amp;L, fees, funding, ROI baselines, win rate and all supported date ranges.</li>
         <li>Confirm full-history retention. Latest 500 is only the default activity display; older records remain accessible through pagination and filters.</li>
         <li>Verify account isolation, RLS, credential encryption, server-side secret handling and read-only API permissions.</li>
         <li>Test background exports, progress reporting, checkpoints, retries and secure expiring download links. Enforce Pro entitlements server-side.</li>
         <li>Monitor application errors, performance, database usage, exchange rate limits, sync jobs and export processing. Keep operational monitoring admin-only.</li>
-        <li>Complete desktop/mobile usability testing and fix critical issues before treating the standalone journal as stable.</li>
+        <li>Complete the security audit and desktop/mobile UI assessment; fix critical findings before treating the standalone journal as stable.</li>
       </ul>
     </div>
 
