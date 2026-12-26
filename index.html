@@ -267,6 +267,19 @@
       <h2>UI/UX assessment and security hardening</h2>
       <p class="muted">The Phase 1 and Phase 2 core build is complete. These are the only remaining release-readiness workstreams for the current Bybit-first product.</p>
       <h3>UI/UX</h3>
+      <p class="muted">Status: <span style="color:#9ca3af">IN PROGRESS — first design and interaction pass implemented; desktop QA is clean on the public routes. Final mobile verification and authenticated dashboard/Ops review remain open.</span> The work is isolated in <a href="https://github.com/Dwise3310/Powfoliotradinganalytics-/pull/27" target="_blank" rel="noreferrer" style="color:#c9a26a">PR #27</a> and a <a href="https://powfoliotradinganalytics-77lyjqs7r-advancer.vercel.app/" target="_blank" rel="noreferrer" style="color:#c9a26a">Vercel preview</a>. GitHub CI and the preview production build pass on the current branch head. Nothing from this UI branch has been merged or deployed to production.</p>
+      <ul>
+        <li>✓ Added a portable repository UI/UX skill and a Trading Analytics design system covering page intent, protected behaviours, responsive rules, motion, semantics, and acceptance checks.</li>
+        <li>✓ Established global typography, colour tokens, keyboard focus treatment and reduced-motion support while preserving the charcoal/gold identity and Tailwind 3 foundation.</li>
+        <li>✓ Refined the landing page, login/signup, exchange chooser, Bybit onboarding instructions, API connection management and shared navigation.</li>
+        <li>✓ Applied the first presentation pass to dashboard metrics, Live Positions, analytics sections and the nine-section Ops console. Existing calculations, exchange/API calls, ticker subscriptions, reconciliation, filters, pagination, permissions and admin section content were preserved.</li>
+        <li>✓ Added clearer loading, success and error feedback styling to Bybit connection, sync and API-management actions without changing their server requests or confirmation requirements.</li>
+        <li>✓ Resolved Codex review findings: mobile Ops navigation now uses a selector, API connections are full-width rows, and password visibility meets a 44px touch target.</li>
+        <li>✓ Desktop browser QA checked the landing page, login/signup, exchange chooser and protected-route redirects. Bybit is the only available exchange; Binance/OKX remain “Coming next” and Hyperliquid remains “Planned”.</li>
+        <li>✓ Fixed the mobile navigation drawer stacking/backdrop issue identified during desktop inspection; desktop navigation remains visible and the hamburger is mobile-only.</li>
+        <li>IN PROGRESS — the available browser runner cannot emulate a 390px viewport, so mobile drawer, responsive tables, calendar and touch behaviour still require real-device or responsive-browser validation.</li>
+        <li>IN PROGRESS — authenticated dashboard and Ops interaction review remains open; unauthenticated redirects were verified, but private account data/actions were not exercised.</li>
+      </ul>
       <ul>
         <li>Complete a cold-read review of the entire onboarding journey: landing page, signup/login, API setup, sync progress, dashboard and settings.</li>
         <li>Review desktop, tablet and mobile layouts; fix overflow, dense tables, chart readability, touch targets, loading states and empty/error states.</li>
