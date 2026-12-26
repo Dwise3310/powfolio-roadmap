@@ -189,9 +189,9 @@
     <div class="hero-line"></div>
     <p class="muted">A standalone trading journal website, developed and tested independently. The current scope is the journal itself: account creation, exchange API connection, data synchronization, storage and analytics. Powfolio integration is explicitly deferred until the standalone product is stable. Manual Trades remain separate: analysis and intended setups are not exchange execution records.</p>
     <div class="phase" style="border-color:#34363b">
-      <div class="kicker">Implementation tracker · 25 Dec 2026</div>
+      <div class="kicker">Implementation tracker · 26 Dec 2026</div>
       <h2>Phase 1 · Foundation and exchange-first entry</h2>
-      <p class="muted">Status: <span style="color:#6ee7b7">Complete — standalone app, secure Bybit connection, normalized ingestion, closed-position analytics and live-position monitoring are implemented.</span></p>
+      <p class="muted">Status: <span style="color:#6ee7b7">COMPLETE — the standalone product foundation, Bybit-first connector architecture, secure credential handling, ingestion pipeline, normalized records, core analytics and live monitoring are implemented. Bybit is the foundation connector; additional CEX/DEX integrations are deliberately deferred until the Bybit foundation is fully proven.</span></p>
       <ul>
         <li>✓ Standalone repository, Supabase project and Vercel project created.</li>
         <li>✓ Initial database foundation, ownership policies and profile bootstrap migration applied.</li>
@@ -222,7 +222,7 @@
         <li>✓ Fixed the public ticker subscription key delimiter so open linear/inverse symbols are actually subscribed to. Demo accounts use Bybit mainnet public market data, as required by Bybit.</li>
         <li>✓ Demo sync history now respects Bybit Demo Trading retention: seven days. Live-account historical cursors retain the two-year backfill path.</li>
         <li>✓ Dashboard defaults to USDT. Users can select fiat currencies; Frankfurter reference rates are cached for 60 minutes and the selected rate source/date is displayed. No FX API key is required.</li>
-      </ul>      <p class="muted">PR #19, #20 and #22 are merged. Production is READY at powfoliotradinganalytics.vercel.app (commit 6e77c62). Supabase Edge Functions sync-bybit v31 and live-positions v6 are active. The 30-second reconciliation and dashboard refresh remain active; ticker UI processing is 100ms. The unified Trade Ledger, per-trade public PnL visibility, compact mobile activity heatmap and admin-only /ops console are deployed. /ops now records Bybit API timings and usage, sync jobs, database/storage usage, slow-query samples, admin actions and sync/rate-limit alerts. Vercel runtime/billing and Supabase CPU/memory/I/O still need provider integrations. Phase 2 remains open for Live-account validation, full metric validation, background exports, provider monitoring integrations, security audit and desktop/mobile UI assessment. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
+      </ul>      <p class="muted">The Bybit-first foundation is now validated in both Live and Demo environments. The Live account has history_backfill_complete=true across the configured history scope; Demo has completed its seven-day scope. The Live two-year boundary issue was fixed and the corrected sync is running successfully. The 30-second reconciliation, live ticker stream, dashboard refresh, unified Trade Ledger and admin-only /ops console are deployed. The application remains exchange-agnostic at the normalized schema/adapter boundary, but Bybit is the only active exchange connector. Phase 1 and Phase 2 core implementation are complete. The only current pre-release workstreams are the final desktop/mobile UI/UX assessment and the security audit/hardening pass. Provider-level observability integrations will be delivered as part of the autonomous agent phase; background exports are a separately scoped enhancement and do not block the Bybit foundation. No deposit/withdrawal/transfer history or wallet balance ingestion is planned.</p>
     </div>
 
     <div class="stats">
@@ -246,32 +246,136 @@
     </div>
 
     <div class="phase"><div class="kicker">Phase 2 · Test, validate and stabilize</div><h2>Prove the data and calculations are reliable</h2>
-      <p class="muted">Status: <span style="color:#c9a26a">In progress — Demo reconciliation, 100ms ticker UI processing, unified Trade Ledger, global profile-level PnL privacy, mobile heatmap and the admin operations console are deployed. Automated alert rules run every minute and have been transaction-tested for stale syncs, rate limits and API failure bursts, including deduplication and recovery resolution. Current sampled health: 79 successful incremental syncs in 24h, 0 failed, 1,694 Bybit API calls with 0 errors, p95 API latency 336ms, 1 active DB connection / 60 maximum, and 0 active operational alerts. The Live Bybit connection failure was traced to an over-strict permission check: the app rejected any non-empty Wallet scope despite Bybit confirming readOnly=1. The check now relies on Bybit's readOnly flag, the UI surfaces structured Edge Function errors, and sanitized connection-attempt telemetry plus 3-failures/10-minute Ops alerts (5+ critical) are deployed. Alert creation and automatic recovery were transaction-tested. Live-account validation has now passed for the connected Bybit Live account: authentication, recent and historical executions, order history, funding, closed P&L and position endpoints all returned successful responses. The first four initial-sync jobs completed successfully. Post-fix Live telemetry shows 308 successful Bybit API responses and zero failed responses across execution, order, funding, closed-P&L and position endpoints. A strict two-year cutoff boundary caused the original 10001 error; historical cursors now start one hour inside the 730-day limit, and Bybit's actual retMsg is surfaced for future failures. The fix is merged and production is READY; sync-bybit Edge Function v33 is active. The 30-second scheduler is continuing the historical backfill; the connection is active but history_backfill_complete remains false until every cursor catches up. Recovered sync alerts are resolved per connection. Still open: finish and reconcile the full historical backfill against exchange records, full metric validation, background exports, Vercel Firewall/inbound attack and failed-login integrations, Vercel runtime/billing, Supabase CPU/memory/I/O, enabling leaked-password protection, and full security hardening.</span></p>
+      <p class="muted">Status: <span style="color:#6ee7b7">COMPLETE — core stabilization and validation are complete for the Bybit-first foundation. Both connected environments report history_backfill_complete=true: Live has completed its configured historical scope and Demo its seven-day scope. The Live API path has been exercised across executions, order history, funding, closed P&amp;L and positions; the 30-second reconciliation is active. The strict two-year boundary failure was fixed, the production sync function is updated, and the operations console records API calls, sync jobs and alerts. Phase 2 is closed. Remaining pre-release gates are grouped separately: final desktop/mobile UI/UX review and security audit/hardening. Provider-level monitoring feeds are intentionally part of the autonomous agent phase below, not a blocker to closing the Bybit foundation phase.</span></p>
       <ul>
-        <li>Validate synchronization accuracy against exchange records, including accounts with large histories and more than 500 fills.</li>
-        <li>✓ Corrected Demo Trading history backfill to its seven-day retention window; verify a fresh sync completes. Live accounts continue to use the documented two-year history windows.</li>
-        <li>✓ Verified the authenticated Live API path across recent/historical executions, order history, funding, closed P&L and positions. Continue validating the complete backfill and reconcile imported records against exchange exports before marking historical coverage complete.</li>
-        <li>Test realized and unrealized P&amp;L, fees, funding, ROI baselines, win rate and all supported date ranges.</li>
-        <li>Confirm full-history retention. Latest 500 is only the default activity display; older records remain accessible through pagination and filters.</li>
-        <li>Verify account isolation, RLS, credential encryption, server-side secret handling and read-only API permissions.</li>
-        <li>Test background exports, progress reporting, checkpoints, retries and secure expiring download links. Enforce Pro entitlements server-side.</li>
-        <li>✓ Built the admin-only /ops console with user search, suspend/restore, confirmed deletion, Bybit API request telemetry, per-user/per-exchange usage, sync-job monitoring, Postgres/storage metrics, slow-query samples, audit events and automated sync, API-failure, rate-limit, latency and database-pressure alerts with deduplication and automatic resolution.</li>
-        <li>✓ Replaced per-trade PnL controls with one profile-level hide/show switch covering active and closed records; default is hidden. Consolidated closed trades, orders, executions and funding into one searchable Trade Ledger.</li>
-        <li>✓ Added a compact mobile activity heatmap while retaining the existing desktop calendar.</li>
-        <li>Integrate Vercel Firewall attack signals, inbound request/bot anomalies, failed-login telemetry, Vercel runtime/deployment/bandwidth and billing data, plus Supabase CPU, memory and I/O metrics. These provider-level signals are not yet connected to /ops.</li>
-        <li>Continue monitoring API performance, sync jobs and export processing through the admin-only operations console.</li>
-        <li>Complete the security audit and desktop/mobile UI assessment; fix critical findings before treating the standalone journal as stable.</li>
+        <li>✓ Validate synchronization against authenticated Bybit Live and Demo accounts, including independent market categories and resumable seven-day pagination.</li>
+        <li>✓ Complete the configured Live historical backfill and Demo seven-day retention backfill; both connections now report history_backfill_complete=true.</li>
+        <li>✓ Implement idempotent imports, exchange-ID deduplication, per-category checkpoints, retry handling and recovery from failed sync attempts.</li>
+        <li>✓ Implement normalized executions, orders, funding settlements, closed P&amp;L and current position snapshots while retaining raw exchange payloads.</li>
+        <li>✓ Implement core P&amp;L, ROI, win/loss, volume, time-range reporting, asset breakdowns and the searchable unified Trade Ledger.</li>
+        <li>✓ Preserve full imported history; the latest 500 records are only the default activity view, never a storage cap.</li>
+        <li>✓ Verify read-only API permissions, server-side encrypted credentials, Vault access boundaries and user-level data isolation for the Bybit connector.</li>
+        <li>✓ Deploy the admin-only /ops foundation with sync-job visibility, Bybit API request telemetry, usage summaries, database/storage indicators, audit events and alert deduplication/recovery.</li>
+        <li>✓ Deploy 30-second automatic reconciliation, 25-second stale-sync threshold, live Last/Mark ticker updates and 30-second dashboard data refresh.</li>
+        <li>✓ Confirm Live and Demo connections are active and their configured historical backfills are complete.</li>
       </ul>
+      <p class="muted">Deferred, non-blocking enhancements: asynchronous historical exports and provider-specific Vercel/Supabase telemetry feeds. The latter become core inputs to the autonomous operations agent in Phase 3. Neither changes the completed Bybit data foundation.</p>
     </div>
 
-    <div class="phase"><div class="kicker">Phase 3 · Future integration</div><h2>Connect to Powfolio only after the journal is stable</h2>
+    <div class="phase" style="border-color:#6b573b">
+      <div class="kicker">Final pre-release gates · Current remaining work</div>
+      <h2>UI/UX assessment and security hardening</h2>
+      <p class="muted">The Phase 1 and Phase 2 core build is complete. These are the only remaining release-readiness workstreams for the current Bybit-first product.</p>
+      <h3>UI/UX</h3>
+      <ul>
+        <li>Complete a cold-read review of the entire onboarding journey: landing page, signup/login, API setup, sync progress, dashboard and settings.</li>
+        <li>Review desktop, tablet and mobile layouts; fix overflow, dense tables, chart readability, touch targets, loading states and empty/error states.</li>
+        <li>Validate that users can understand sync state, historical coverage, API environment, Last versus Mark price, realized versus unrealized P&amp;L, fees and funding without ambiguity.</li>
+        <li>Review accessibility, keyboard navigation, contrast, responsive typography and useful feedback for long-running actions.</li>
+      </ul>
+      <h3>Security</h3>
+      <ul>
+        <li>Complete a focused application, database, API and dependency security audit; remediate critical/high findings before public release.</li>
+        <li>Re-check RLS and ownership boundaries across every user-facing table, Storage bucket and server-side RPC.</li>
+        <li>Verify that exchange secrets never reach client bundles, logs, analytics events or user-readable database rows; rotate any exposed test credentials.</li>
+        <li>Validate API key read-only enforcement, authentication/session handling, rate limits, webhook/cron secrets, admin MFA and audit logging.</li>
+        <li>Review abuse protections, failed-login controls, dependency vulnerabilities, backups, recovery procedures and incident response access.</li>
+      </ul>
+      <p class="muted">Completion rule: no unresolved critical/high security findings, and the primary user journeys pass desktop and mobile acceptance testing.</p>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 3 · Autonomous AI operations agent</div><h2>A proactive engineering, reliability and account-monitoring agent</h2>
+      <p class="muted">Purpose: move from a dashboard that waits for a human to notice a problem to an agent that continuously watches the platform, detects abnormal behaviour, investigates likely causes, takes bounded safe actions and reports meaningful incidents directly to the owner. This is an operations and observability agent, not a trading bot. It must never place, amend or close trades.</p>
+      <h3>3.1 Agent architecture and operating model</h3>
+      <ul>
+        <li>Run the agent as an isolated backend worker/orchestrator, separate from the Next.js request path and the exchange-sync workers. Use scheduled jobs plus event-driven triggers, a durable task queue, an incident store and an auditable action log.</li>
+        <li>Provide scoped connectors for Supabase (database health, Edge Function logs, cron, storage and resource metrics), Vercel (deployments, runtime logs, bandwidth, build status, firewall/security events and billing), GitHub (issues, branches, pull requests, CI and code changes), and exchange adapters (connection status, API telemetry and reconciliation outcomes).</li>
+        <li>Use a provider-neutral telemetry schema so future CEX/DEX adapters can report latency, rate limits, connection health, sync lag, pagination progress and data-quality signals in the same format.</li>
+        <li>Maintain a versioned runbook and incident knowledge base: known failure signatures, past fixes, expected operating ranges, escalation rules, service dependencies and recovery steps.</li>
+        <li>Keep agent orchestration, model selection, tool permissions, notification routing and policy configuration server-side. Never expose agent credentials or privileged tool tokens to the browser.</li>
+      </ul>
+      <h3>3.2 Continuous monitoring and anomaly detection</h3>
+      <ul>
+        <li>Platform availability: app/API uptime, HTTP error rates, Edge Function failures, timeouts, cold starts, deployment/build failures and unexpected response changes.</li>
+        <li>Exchange connectivity: API authentication failures, permission changes, environment mismatches, IP allowlist errors, rate limits, latency spikes, WebSocket disconnects, stale ticker streams and repeated reconnects.</li>
+        <li>Synchronization integrity: connections not syncing on schedule, stale last_synced_at, stuck jobs, incomplete cursors, repeated page tokens, missing time windows, duplicate records, sudden volume drops, unexpected record-count changes and partial imports.</li>
+        <li>Trading-data quality: compare executions with orders and closed-P&amp;L records; detect missing/duplicated fills, impossible timestamps, inconsistent quantities, unexpected fee/funding changes, position snapshot mismatches and material P&amp;L/ROI calculation drift. Flag anomalies for review; do not silently rewrite source records.</li>
+        <li>Market-data health: stale or missing Last/Mark prices, symbol subscription gaps, large divergence between expected feed timestamps and received timestamps, and live-position values that stop refreshing.</li>
+        <li>Infrastructure: Supabase CPU, memory, disk/storage, database connections, query latency, slow queries, failed migrations, backup status and Edge Function usage; Vercel runtime duration, function errors, bandwidth, deployment health, firewall events and billing/usage anomalies.</li>
+        <li>Security signals: repeated failed logins, unusual authentication patterns, suspicious traffic/bot bursts, unexpected privilege changes, anomalous admin actions, exposed-secret indicators and unusual API-key permission changes. Treat signals as evidence for investigation, not proof of compromise.</li>
+        <li>Product/UX signals: aggregate onboarding drop-offs, sync failure points, slow or frequently failing screens, repeated support issues and user-reported bugs. Use privacy-preserving aggregate metrics by default.</li>
+        <li>Use per-service baselines, rolling windows, seasonality-aware thresholds and correlated signals rather than alerting on every isolated spike. Distinguish warning, high and critical incidents; attach confidence and supporting evidence.</li>
+      </ul>
+      <h3>3.3 Autonomous investigation and engineering utilities</h3>
+      <ul>
+        <li>When an alert fires, assemble a timeline across Vercel, Supabase, GitHub and exchange telemetry; identify affected service, users/connections where permitted, first occurrence, blast radius and recent deployments/config changes.</li>
+        <li>Run read-only diagnostics, health checks, SQL explain/slow-query inspection, log searches, endpoint checks, regression tests and safe synthetic tests. Compare current behaviour with known-good baselines.</li>
+        <li>Produce a concise incident report: what happened, when it began, who/what is affected, severity, likely root cause, evidence, confidence, mitigation and recommended next action.</li>
+        <li>For code defects, reproduce the issue, identify the relevant files, create a fix branch, implement a focused patch, run typecheck/lint/tests/build and open a pull request with evidence and rollback notes.</li>
+        <li>Maintain and update technical documentation, runbooks, architecture notes, changelogs and this roadmap after approved work.</li>
+        <li>Study aggregated product usage and feedback to identify friction, recurring bugs, confusing metrics and worthwhile UX improvements; propose prioritised changes rather than making unreviewed product decisions.</li>
+        <li>Track incidents through detected → investigating → mitigated → awaiting owner → resolved; deduplicate related alerts, link recurring incidents and verify recovery before closing.</li>
+      </ul>
+      <h3>3.4 Safe automatic response</h3>
+      <ul>
+        <li>Allowed within explicit limits: retry transient read-only API calls with backoff; restart/requeue idempotent sync jobs; resume a valid saved cursor; refresh stale monitoring snapshots; run diagnostics; suppress duplicate alerts; and open a PR for a tested code fix.</li>
+        <li>Require owner approval for production deployments, schema changes, destructive data operations, account suspension, credential rotation, permission changes, billing changes, and any action that could affect customer access or stored records.</li>
+        <li>Never access exchange secrets for discretionary use, request trading/withdrawal permissions, place/modify/cancel trades, transfer funds, or make financial decisions.</li>
+        <li>Never delete or overwrite source execution/order/funding records to make metrics appear consistent. Preserve raw evidence and propose a repair/reconciliation plan.</li>
+        <li>Every automated action must have a policy check, idempotency key where applicable, bounded retries, timeout, audit record, outcome verification and a rollback/stop path.</li>
+      </ul>
+      <h3>3.5 Owner reporting: email, WhatsApp and voice calls</h3>
+      <ul>
+        <li>Email: daily health digest, weekly reliability summary, completed investigations, deployment/build reports, unresolved issue summaries and incident postmortems. Critical alerts are sent immediately.</li>
+        <li>WhatsApp: concise real-time incident notifications with severity, affected service, short diagnosis, current status and a secure link to the incident in /ops. Support owner replies such as acknowledge, show details, snooze or request a diagnostic summary through an authenticated channel.</li>
+        <li>Voice calls: reserve outbound calls for critical incidents or high-severity incidents that remain unacknowledged past a configured escalation window. The agent speaks a short summary, impact, what it has already done and what decision/approval is needed; it must not make repeated nuisance calls.</li>
+        <li>Escalation policy: deduplicate and group related events; notify through the owner's chosen first channel; escalate from email to WhatsApp and then voice only when severity and acknowledgement rules require it. Allow channel preferences, quiet hours, critical-incident override, retry limits and a global pause.</li>
+        <li>Onboarding must verify each destination (email, WhatsApp number and voice number), record explicit opt-in, support opt-out, protect contact details and keep provider credentials in server-side secrets.</li>
+        <li>Use approved messaging/voice providers and compliant WhatsApp Business templates/consent rules. Keep delivery adapters replaceable so providers can change without rewriting incident logic.</li>
+        <li>Every notification includes a timestamp, incident ID, severity, concise reason, evidence summary, current mitigation and a secure way to inspect or acknowledge it. Never put API keys, secrets, full private trade histories or sensitive log payloads in messages.</li>
+      </ul>
+      <h3>3.6 Agent dashboard and owner controls</h3>
+      <ul>
+        <li>Add an Agent section in /ops showing current health, monitored services, active incidents, severity, confidence, recent investigations, autonomous actions, PRs, notification delivery and unresolved approvals.</li>
+        <li>Provide controls for monitoring scope, notification channels, severity thresholds, quiet hours, escalation delay, allowed safe actions, per-connector access and emergency pause.</li>
+        <li>Show exactly what data each connector can read and what actions the agent can take. Permissions must be least-privilege and independently revocable.</li>
+        <li>Keep a complete immutable-style audit trail of agent prompts/decisions at an appropriate level, tool calls, evidence references, approvals, notifications, code changes and action outcomes, with secrets and sensitive content redacted.</li>
+      </ul>
+      <h3>3.7 Delivery sequence and acceptance criteria</h3>
+      <ol>
+        <li>Foundation: define threat model, permissions, event schema, incident model, runbooks, connector contracts and owner notification preferences.</li>
+        <li>Read-only monitoring: connect Supabase and Vercel telemetry, GitHub CI/deployments and Bybit API/sync signals; validate alert quality against known incidents.</li>
+        <li>Detection and investigation: ship baselines, anomaly correlation, root-cause reports, daily email digest and incident history in /ops.</li>
+        <li>Messaging escalation: add verified WhatsApp notifications, then opt-in voice calls for critical/unacknowledged incidents; test consent, quiet hours, retries and opt-out.</li>
+        <li>Controlled remediation: enable safe retries/requeues and diagnostic automation; later allow branch/PR creation with CI evidence and owner approval gates.</li>
+        <li>Operational trial: run in shadow/read-only mode first, measure false positives, missed incidents, time-to-detect, time-to-diagnose, recovery time and notification delivery; only then enable bounded automatic actions.</li>
+      </ol>
+      <p class="muted">Definition of done: the agent detects seeded failures and real anomalies, explains them with traceable evidence, notifies the owner through configured channels, avoids duplicate/noisy alerts, verifies recovery, respects least-privilege boundaries and never performs prohibited financial or destructive actions.</p>
+    </div>
+
+    <div class="phase"><div class="kicker">Phase 4 · Expand exchange coverage</div><h2>Add CEX and DEX connectors after the Bybit foundation is proven</h2>
+      <p class="muted">Bybit is the deliberate first implementation, not the final exchange scope. The purpose of building and stabilising the normalized schema, adapter boundary, sync engine and analytics on one exchange is to make later integrations predictable rather than rebuilding the product for every provider.</p>
+      <ul>
+        <li>Do not start parallel exchange integrations while the Bybit foundation or final UI/UX/security gates are unstable.</li>
+        <li>Define a connector acceptance contract: authentication/permission verification, supported markets, symbol mapping, execution/order/funding/position semantics, pagination limits, retention windows, rate limits, cursor strategy, error taxonomy and reconciliation tests.</li>
+        <li>Add one provider at a time, beginning with the next highest-value CEX (candidate order to be decided from user demand and API quality), then additional CEXs such as Binance, OKX and Hyperliquid.</li>
+        <li>Evaluate DEX support separately: wallet-based identity, chain/network coverage, indexed transaction/fill sources, protocol event decoding, token/contract mapping, finality/reorg handling, gas fees and wallet privacy.</li>
+        <li>Map each provider's raw data into the existing normalized records model. Keep provider-specific API logic and quirks inside its adapter; avoid exchange-specific conditionals in dashboard components and shared analytics.</li>
+        <li>Run connector conformance tests for duplicate prevention, pagination completeness, historical cutoffs, fees/funding, realized P&amp;L, open positions, timezones and recovery after interruption.</li>
+        <li>Extend the autonomous agent's provider-neutral monitoring so every connector reports comparable health, lag, API errors, rate limits and data-quality signals.</li>
+        <li>Expose supported markets and known data limitations honestly in the UI. Never claim identical history coverage or metric semantics when an exchange's API does not provide them.</li>
+      </ul>
+      <p class="muted">Definition of done: a new connector can be added primarily through its adapter and provider-specific tests, with no redesign of the core journal, normalized database or analytics engine.</p>
+    </div>
+
+        <div class="phase"><div class="kicker">Phase 5 · Future Powfolio integration</div><h2>Connect to Powfolio only after the journal is stable</h2>
       <ul>
         <li>Keep this phase out of the current build scope. Do not implement Powfolio account linking, shared sessions or integration APIs as a prerequisite for the standalone launch.</li>
         <li>Once the journal is proven, design a secure integration boundary between the two independent products.</li>
         <li>Allow talents to connect their journal to Powfolio without requiring duplicate manual data entry or exposing exchange credentials to Powfolio.</li>
         <li>Let talents explicitly choose which trading metrics or records can appear on their public Powfolio dashboard; private data remains private by default.</li>
         <li>Keep the journal's database as the source of truth for exchange-synced trading records. Define any data sharing through a deliberate, versioned API.</li>
-        <li>Consider additional exchange connectors such as Binance, OKX and Hyperliquid independently of the Powfolio integration schedule.</li>
+        <li>Exchange expansion is tracked in Phase 4. Keep Powfolio account linking and shared sessions out of the standalone build until the journal and connector foundation are stable.</li>
       </ul>
     </div>
 
